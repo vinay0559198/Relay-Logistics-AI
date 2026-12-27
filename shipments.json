@@ -1,0 +1,314 @@
+[
+  {
+    "code": "56329174",
+    "origin": "Miami, FL",
+    "destination": "Boston, MA",
+    "freight": {
+      "mode": "Air",
+      "start": "2026-12-26",
+      "carrier": "Relay Air Cargo",
+      "service": "Priority air",
+      "goods": "Camera lenses",
+      "quantity": 2,
+      "unit": "carton",
+      "kg": 6.5,
+      "vehicle": "Flight",
+      "reference": "RA 482",
+      "movement": "A truck took it to Miami airport. It flew to Atlanta and departed on flight RA 482 for Boston. Final delivery is by van.",
+      "next": "Boston Logan Airport, MA",
+      "handling": "Fragile. Signature required at delivery.",
+      "gateway": "Miami International Airport",
+      "arrival": "Boston Logan Airport",
+      "hub_eta": "2026-12-27T02:05:00-05:00",
+      "waybill": "RAC-98421"
+    },
+    "scans": [
+      {
+        "status": "Picked up",
+        "city": "Miami, FL",
+        "at": "2026-12-26T13:10:00+00:00",
+        "eta": "2026-12-28",
+        "note": "Collected for airport transfer."
+      },
+      {
+        "status": "At origin airport",
+        "city": "Miami, FL",
+        "at": "2026-12-26T15:30:00+00:00",
+        "eta": "2026-12-28",
+        "note": "Checked in at Miami International Airport."
+      },
+      {
+        "status": "Flight connection",
+        "city": "Atlanta, GA",
+        "at": "2026-12-26T22:20:00+00:00",
+        "eta": "2026-12-28",
+        "note": "Transferred at Atlanta airport."
+      },
+      {
+        "status": "In transit",
+        "city": "Atlanta, GA",
+        "at": "2026-12-27T04:48:00+00:00",
+        "eta": "2026-12-28",
+        "note": "Flight RA 482 departed Atlanta for Boston."
+      }
+    ]
+  },
+  {
+    "code": "83265041",
+    "origin": "Long Beach, CA",
+    "destination": "Honolulu, HI",
+    "freight": {
+      "mode": "Sea",
+      "start": "2026-12-22",
+      "carrier": "Harbor Fern Lines",
+      "service": "Ocean freight",
+      "goods": "Flat-packed cabinets",
+      "quantity": 6,
+      "unit": "pallet",
+      "kg": 840,
+      "vehicle": "Vessel",
+      "reference": "Pacific Juniper",
+      "movement": "A truck brought the pallets to the Port of Long Beach. The Pacific Juniper is carrying them to Honolulu. Final delivery is by truck.",
+      "next": "Port of Honolulu, HI",
+      "handling": "Keep dry. Forklift required for unloading.",
+      "gateway": "Port of Long Beach",
+      "arrival": "Port of Honolulu",
+      "hub_eta": "2026-12-29T08:30:00-10:00",
+      "voyage": "PJ 604",
+      "container": "RLYU 604812 3",
+      "waybill": "HFL-71835"
+    },
+    "scans": [
+      {
+        "status": "Picked up",
+        "city": "Long Beach, CA",
+        "at": "2026-12-22T17:15:00+00:00",
+        "eta": "2026-12-30",
+        "note": "Collected for transfer to the Port of Long Beach."
+      },
+      {
+        "status": "At origin port",
+        "city": "Long Beach, CA",
+        "at": "2026-12-23T19:30:00+00:00",
+        "eta": "2026-12-30",
+        "note": "Container checked in at the Port of Long Beach."
+      },
+      {
+        "status": "Loaded on vessel",
+        "city": "Long Beach, CA",
+        "at": "2026-12-24T16:20:00+00:00",
+        "eta": "2026-12-30",
+        "note": "Loaded aboard the Pacific Juniper."
+      },
+      {
+        "status": "In transit",
+        "city": "Long Beach, CA",
+        "at": "2026-12-24T23:10:00+00:00",
+        "eta": "2026-12-30",
+        "note": "The vessel left Long Beach for Honolulu."
+      }
+    ]
+  },
+  {
+    "code": "71582463",
+    "origin": "Chicago, IL",
+    "destination": "New York, NY",
+    "freight": {
+      "mode": "Road",
+      "start": "2026-12-24",
+      "carrier": "Northline Freight",
+      "service": "Standard ground",
+      "goods": "Office chairs",
+      "quantity": 4,
+      "unit": "carton",
+      "kg": 64,
+      "vehicle": "Box truck",
+      "reference": "NL 306",
+      "movement": "The truck left Chicago and passed through Cleveland. Snow delayed it in Pittsburgh.",
+      "next": "Harrisburg, PA",
+      "handling": "Keep upright. Signature required at delivery."
+    },
+    "scans": [
+      {
+        "status": "Picked up",
+        "city": "Chicago, IL",
+        "at": "2026-12-24T21:12:00+00:00",
+        "eta": "2026-12-27"
+      },
+      {
+        "status": "In transit",
+        "city": "Cleveland, OH",
+        "at": "2026-12-25T23:12:00+00:00",
+        "eta": "2026-12-27"
+      },
+      {
+        "status": "Delayed",
+        "city": "Pittsburgh, PA",
+        "at": "2026-12-27T01:12:00+00:00",
+        "eta": "2026-12-29",
+        "note": "Heavy snow held the truck in Pittsburgh. The carrier revised the delivery estimate."
+      }
+    ]
+  },
+  {
+    "code": "62943817",
+    "origin": "San Diego, CA",
+    "destination": "Los Angeles, CA",
+    "freight": {
+      "mode": "Road",
+      "start": "2026-12-25",
+      "carrier": "Orange Coast Parcel",
+      "service": "Local ground",
+      "goods": "Running shoes",
+      "quantity": 1,
+      "unit": "carton",
+      "kg": 1.8,
+      "vehicle": "Delivery van",
+      "reference": "OC 218",
+      "movement": "A truck took it from San Diego through Irvine. A local van is handling the Los Angeles delivery.",
+      "next": "Delivery in Los Angeles",
+      "handling": "Keep dry. No signature required."
+    },
+    "scans": [
+      {
+        "status": "Picked up",
+        "city": "San Diego, CA",
+        "at": "2026-12-25T14:12:00+00:00",
+        "eta": "2026-12-27"
+      },
+      {
+        "status": "In transit",
+        "city": "Irvine, CA",
+        "at": "2026-12-25T22:12:00+00:00",
+        "eta": "2026-12-27"
+      },
+      {
+        "status": "Out for delivery",
+        "city": "Los Angeles, CA",
+        "at": "2026-12-26T20:12:00+00:00",
+        "eta": "2026-12-27",
+        "note": "The package is on the local delivery vehicle. No exact drop-off time was provided."
+      }
+    ]
+  },
+  {
+    "code": "39476152",
+    "origin": "Phoenix, AZ",
+    "destination": "Las Vegas, NV",
+    "freight": {
+      "mode": "Road",
+      "start": "2026-12-24",
+      "carrier": "Desert Star Express",
+      "service": "Priority ground",
+      "goods": "Desk lamps",
+      "quantity": 2,
+      "unit": "carton",
+      "kg": 8.4,
+      "vehicle": "Delivery van",
+      "reference": "DS 715",
+      "movement": "A truck took it from Phoenix through Kingman. A van completed the delivery in Las Vegas.",
+      "next": null,
+      "handling": "Fragile. Front desk delivery permitted."
+    },
+    "scans": [
+      {
+        "status": "Picked up",
+        "city": "Phoenix, AZ",
+        "at": "2026-12-24T11:12:00+00:00",
+        "eta": "2026-12-25"
+      },
+      {
+        "status": "In transit",
+        "city": "Kingman, AZ",
+        "at": "2026-12-25T09:12:00+00:00",
+        "eta": "2026-12-25"
+      },
+      {
+        "status": "Out for delivery",
+        "city": "Las Vegas, NV",
+        "at": "2026-12-25T18:12:00+00:00",
+        "eta": "2026-12-25"
+      },
+      {
+        "status": "Delivered",
+        "city": "Las Vegas, NV",
+        "at": "2026-12-25T23:12:00+00:00",
+        "note": "The courier left it at the front desk. No signature was recorded."
+      }
+    ]
+  },
+  {
+    "code": "48217635",
+    "origin": "Austin, TX",
+    "destination": "Denver, CO",
+    "freight": {
+      "mode": "Road",
+      "start": "2026-12-26",
+      "carrier": "Prairie Line Freight",
+      "service": "Standard ground",
+      "goods": "Bicycle parts",
+      "quantity": 3,
+      "unit": "carton",
+      "kg": 22.5,
+      "vehicle": "Freight truck",
+      "reference": "PL 514",
+      "movement": "The truck left Austin and was last scanned in Amarillo on the way to Denver.",
+      "next": "Pueblo, CO",
+      "handling": "Keep dry. Signature required at delivery."
+    },
+    "scans": [
+      {
+        "status": "Accepted",
+        "city": "Austin, TX",
+        "at": "2026-12-26T02:46:35+00:00",
+        "eta": "2026-12-29"
+      },
+      {
+        "status": "Picked up",
+        "city": "Austin, TX",
+        "at": "2026-12-26T10:46:35+00:00",
+        "eta": "2026-12-29"
+      },
+      {
+        "status": "In transit",
+        "city": "Amarillo, TX",
+        "at": "2026-12-27T02:46:35+00:00",
+        "eta": "2026-12-29"
+      }
+    ]
+  },
+  {
+    "code": "88644785",
+    "origin": "Seattle, WA",
+    "destination": "Portland, OR",
+    "freight": {
+      "mode": "Road",
+      "start": "2026-12-26",
+      "carrier": "Evergreen Parcel",
+      "service": "Economy ground",
+      "goods": "Printed books",
+      "quantity": 2,
+      "unit": "carton",
+      "kg": 14,
+      "vehicle": "Box truck",
+      "reference": "EP 260",
+      "movement": "It travels by truck from Seattle through Tacoma to Portland.",
+      "next": "Olympia, WA",
+      "handling": "Keep dry. No signature required."
+    },
+    "scans": [
+      {
+        "status": "Accepted",
+        "city": "Seattle, WA",
+        "at": "2026-12-27T04:51:52+00:00",
+        "eta": "2026-12-30"
+      },
+      {
+        "status": "In transit",
+        "city": "Tacoma, WA",
+        "at": "2026-12-27T04:52:07+00:00",
+        "eta": "2026-12-30"
+      }
+    ]
+  }
+]

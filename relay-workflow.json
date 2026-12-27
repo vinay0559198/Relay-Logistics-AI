@@ -1,0 +1,316 @@
+{
+  "name": "Relay Shipment Status",
+  "nodes": [
+    {
+      "name": "Message or call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "id": "479d2c82-93dd-4465-a1f5-4d2f5ecc7a73",
+      "position": [
+        -790,
+        120
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "relay-shipment-status-demo",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "webhookId": "e7d6efff-b847-4d2d-86af-6d72b18be215"
+    },
+    {
+      "name": "Verify inquiry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "9430e798-4de0-4faa-84ee-f3a5767a255c",
+      "position": [
+        -545,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8791/n8n/verify",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "job",
+              "value": "={{ $json.body.job }}"
+            },
+            {
+              "name": "execution",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "name": "Read shipment status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "e8e2c6e8-97bf-400d-baea-c3e1545281ae",
+      "position": [
+        -290,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8791/n8n/lookup",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "execution",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "name": "Voice call?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "id": "2adba71c-e815-44cc-b388-290b7f764136",
+      "position": [
+        -35,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "885a55c3-8838-4fea-889b-1f047b613add",
+              "leftValue": "={{ $json.voice }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Answer via Bolna",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "b12bd9f9-b87d-460e-a74b-a8b8b5aea60f",
+      "position": [
+        245,
+        -10
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8791/n8n/voice",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "execution",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "name": "Reply in chat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "62d919b2-f536-4bbe-90be-9cac83aa8e01",
+      "position": [
+        245,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8791/n8n/message",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "execution",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "name": "1   Check the request",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "2598c1f6-ad7e-4b26-862e-31f5a8fb1e90",
+      "position": [
+        -850,
+        -80
+      ],
+      "parameters": {
+        "content": "## 1   Check the request\nThe website or Bolna opens a one-time request. The tracking code and conversation stay out of n8n logs.",
+        "width": 480,
+        "height": 420,
+        "color": 7
+      }
+    },
+    {
+      "name": "2   Read existing tracking data",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "fdc51fdc-caba-4d65-bf55-55ace2cb015e",
+      "position": [
+        -355,
+        -80
+      ],
+      "parameters": {
+        "content": "## 2   Read existing tracking data\nLook up the latest scan and delivery estimate for one code. This workflow has read-only access.",
+        "width": 485,
+        "height": 420,
+        "color": 5
+      }
+    },
+    {
+      "name": "3   Respond by voice",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "ff050ff4-acbd-4d89-9e56-c6d3930ecebe",
+      "position": [
+        150,
+        -155
+      ],
+      "parameters": {
+        "content": "## 3   Respond by voice\nGive a short answer on the call.",
+        "width": 345,
+        "height": 295,
+        "color": 6
+      }
+    },
+    {
+      "name": "4   Respond by message",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "3e26e4b8-dc85-42f2-8b18-fd186f5883f6",
+      "position": [
+        150,
+        155
+      ],
+      "parameters": {
+        "content": "## 4   Respond by message\nShow the answer and shipment history in chat.",
+        "width": 345,
+        "height": 290,
+        "color": 4
+      }
+    }
+  ],
+  "connections": {
+    "Message or call": {
+      "main": [
+        [
+          {
+            "node": "Verify inquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify inquiry": {
+      "main": [
+        [
+          {
+            "node": "Read shipment status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read shipment status": {
+      "main": [
+        [
+          {
+            "node": "Voice call?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voice call?": {
+      "main": [
+        [
+          {
+            "node": "Answer via Bolna",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply in chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 30,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "callerPolicy": "none"
+  },
+  "active": false
+}

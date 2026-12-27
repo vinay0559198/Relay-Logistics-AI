@@ -1,0 +1,21 @@
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+agent.json
+widget.json
+*.local.json
+secrets/
+# Local data and runtime files
+*.db
+*.sqlite*
+*.log
+*.pid
+*.wav
+*.aiff
+work/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
